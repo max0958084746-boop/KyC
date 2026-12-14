@@ -1,1 +1,52 @@
+export default {
+  async fetch(request) {
+    const html = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kkych3n</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0d0b14;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    #brand-text {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease;
+    }
+    #brand-text.active {
+      transform: scale(1.18);
+      color: #38bdf8;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <h1 id="brand-text">Kkych3n</h1>
+  <script>
+    const brandText = document.getElementById('brand-text');
+    brandText.addEventListener('click', () => {
+      brandText.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>`;
 
+    return new Response(html, {
+      headers: {
+        "content-type": "text/html;charset=UTF-8",
+      },
+    });
+  },
+};
